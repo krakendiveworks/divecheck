@@ -11,6 +11,15 @@ struct DiverMedicalID: Identifiable, Codable, Equatable {
     let id: UUID
     var fullName: String
     var dateOfBirth: Date?
+
+    /// Allowed range for the Date of Birth picker. Without an explicit range
+    /// the compact DatePicker can reject older years (e.g. before 1970) as
+    /// out of range, so allow anything from 1900 through today.
+    static var dateOfBirthRange: ClosedRange<Date> {
+        let calendar = Calendar(identifier: .gregorian)
+        let earliest = calendar.date(from: DateComponents(year: 1900, month: 1, day: 1)) ?? .distantPast
+        return earliest...Date()
+    }
     var bloodType: String
     var allergies: String
     var medications: String

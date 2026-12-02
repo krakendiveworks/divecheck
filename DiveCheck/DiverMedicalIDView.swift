@@ -46,6 +46,7 @@ struct DiverMedicalIDView: View {
                         get: { card.wrappedValue.dateOfBirth ?? Date() },
                         set: { card.wrappedValue.dateOfBirth = $0 }
                     ),
+                    in: DiverMedicalID.dateOfBirthRange,
                     displayedComponents: .date
                 )
                 LabeledTextField(label: "Blood Type", text: card.bloodType, placeholder: "O+, A-, etc.")

@@ -75,6 +75,7 @@ struct SavedDiverMedicalIDDetailView: View {
                         get: { saved.wrappedValue.medicalID.dateOfBirth ?? Date() },
                         set: { saved.wrappedValue.medicalID.dateOfBirth = $0 }
                     ),
+                    in: DiverMedicalID.dateOfBirthRange,
                     displayedComponents: .date
                 )
                 LabeledTextField(label: "Blood Type", text: saved.medicalID.bloodType)
